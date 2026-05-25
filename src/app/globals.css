@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .btn-navy {
+    @apply inline-block px-8 py-3 border border-navy text-navy text-sm tracking-widest uppercase
+           transition-all duration-300 hover:bg-navy hover:text-white font-sans font-medium;
+  }
+
+  .btn-navy-filled {
+    @apply inline-block px-8 py-3 bg-navy text-white text-sm tracking-widest uppercase
+           transition-all duration-300 hover:bg-navy-dark font-sans font-medium;
+  }
+
+  /* Pill button matching original site style */
+  .btn-pill {
+    @apply inline-block px-10 py-4 rounded-full text-white text-sm tracking-wide font-sans font-light
+           transition-all duration-300 hover:opacity-90;
+    background: linear-gradient(135deg, #2d4a6e 0%, #4a6a8a 100%);
+    box-shadow: 0 4px 20px rgba(45, 74, 110, 0.25);
+  }
+
+  .section-label {
+    @apply text-navy text-xs tracking-[0.3em] uppercase font-sans font-medium mb-4;
+  }
+
+  .section-heading {
+    @apply font-serif text-4xl md:text-5xl text-charcoal leading-tight;
+  }
+
+  .divider-navy {
+    @apply w-16 h-px bg-navy mx-auto my-6;
+  }
+
+  .card-light {
+    @apply bg-white border border-mid-gray p-8 transition-all duration-300 hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5;
+  }
+}
+
+/* Smooth reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image overlay hover effect */
+.img-hover-zoom {
+  overflow: hidden;
+}
+
+.img-hover-zoom img {
+  transition: transform 0.6s ease;
+}
+
+.img-hover-zoom:hover img {
+  transform: scale(1.05);
+}
